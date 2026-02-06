@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Comparison: Serotiva vs Inter for Product UI</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Import Serotiva font */
+        @import url('https://fonts.cdnfonts.com/css/serotiva');
+    </style>
+    
+    <style>
+        :root {
+            --font-serotiva: 'Serotiva', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+            --font-display: 'DM Serif Display', serif;
+            
+            --bg-dark: #0a0a0b;
+            --bg-card: #141417;
+            --bg-card-hover: #1a1a1f;
+            --border: #2a2a30;
+            --text-primary: #f5f5f7;
+            --text-secondary: #8a8a8e;
+            --text-tertiary: #5a5a5e;
+            --accent: #6366f1;
+            --accent-soft: rgba(99, 102, 241, 0.15);
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            padding: 80px 40px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .header-label {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .header h1 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+        
+        .header p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Main content */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px 100px;
+        }
+        
+        /* Comparison section */
+        .comparison-intro {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .comparison-intro h2 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .comparison-intro p {
+            color: var(--text-secondary);
+        }
+        
+        /* Side by side panels */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+        
+        @media (max-width: 900px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .panel-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .panel-title {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        
+        .panel-badge {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-weight: 500;
+        }
+        
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+        
+        .badge-success {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--success);
+        }
+        
+        .panel-body {
+            padding: 24px;
+        }
+        
+        /* Serotiva panel content */
+        .serotiva-content {
+            font-family: 'Serotiva', sans-serif !important;
+        }
+        
+        .serotiva-content * {
+            font-family: 'Serotiva', sans-serif !important;
+        }
+        
+        .serotiva-content p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Inter panel content */
+        .inter-content {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+        
+        .inter-content * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+        
+        .inter-content p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Simulated UI elements */
+        .ui-demo {
+            background: var(--bg-dark);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 16px;
+        }
+        
+        .ui-form-group {
+            margin-bottom: 16px;
+        }
+        
+        .ui-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+        
+        .ui-input {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .ui-input::placeholder {
+            color: var(--text-tertiary);
+        }
+        
+        .ui-helper {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 6px;
+        }
+        
+        .ui-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        .ui-table th {
+            text-align: left;
+            padding: 8px 12px;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .ui-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+        
+        .ui-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .ui-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+        
+        .ui-status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        
+        .ui-status-dot.success { background: var(--success); }
+        .ui-status-dot.warning { background: var(--warning); }
+        .ui-status-dot.danger { background: var(--danger); }
+        
+        /* X-height comparison */
+        .xheight-section {
+            margin-bottom: 80px;
+        }
+        
+        .xheight-section h2 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .xheight-section > p {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .xheight-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        
+        @media (max-width: 700px) {
+            .xheight-demo {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .xheight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+        }
+        
+        .xheight-card-label {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 24px;
+        }
+        
+        .xheight-sample {
+            font-size: 72px;
+            line-height: 1;
+            margin-bottom: 24px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .xheight-sample.serotiva {
+            font-family: 'Serotiva', sans-serif !important;
+        }
+        
+        .xheight-sample.inter {
+            font-family: 'Inter', sans-serif !important;
+        }
+        
+        .xheight-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* Character confusion section */
+        .confusion-section {
+            margin-bottom: 80px;
+        }
+        
+        .confusion-section h2 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .confusion-section > p {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+        
+        .confusion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        
+        .confusion-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        
+        .confusion-label {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+        
+        .confusion-chars {
+            font-size: 32px;
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+        }
+        
+        .confusion-chars.serotiva {
+            font-family: 'Serotiva', sans-serif !important;
+        }
+        
+        .confusion-chars.inter {
+            font-family: 'Inter', sans-serif !important;
+        }
+        
+        .confusion-note {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        /* Reading fatigue section */
+        .fatigue-section {
+            margin-bottom: 80px;
+        }
+        
+        .fatigue-section h2 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .fatigue-section > p {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .fatigue-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .fatigue-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .fatigue-tab {
+            flex: 1;
+            padding: 16px 24px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-inter);
+        }
+        
+        .fatigue-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-card-hover);
+        }
+        
+        .fatigue-tab.active {
+            color: var(--text-primary);
+            background: var(--accent-soft);
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .fatigue-content {
+            padding: 32px;
+            display: none;
+        }
+        
+        .fatigue-content.active {
+            display: block;
+        }
+        
+        .fatigue-content.serotiva {
+            font-family: 'Serotiva', sans-serif !important;
+        }
+        
+        .fatigue-content.serotiva * {
+            font-family: 'Serotiva', sans-serif !important;
+        }
+        
+        .fatigue-content.inter {
+            font-family: 'Inter', sans-serif !important;
+        }
+        
+        .fatigue-content.inter * {
+            font-family: 'Inter', sans-serif !important;
+        }
+        
+        .fatigue-content h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .fatigue-content p {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+        
+        .fatigue-content ul {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .fatigue-content li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        /* Recommendation section */
+        .recommendation {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(99, 102, 241, 0.05) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 48px;
+            text-align: center;
+        }
+        
+        .recommendation h2 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .recommendation p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            font-size: 16px;
+        }
+        
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        
+        @media (max-width: 600px) {
+            .recommendation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .recommendation-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        
+        .recommendation-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .recommendation-card h3 span {
+            font-size: 18px;
+        }
+        
+        .recommendation-card ul {
+            list-style: none;
+        }
+        
+        .recommendation-card li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            padding: 6px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+        
+        .recommendation-card li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--text-tertiary);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-tertiary);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-label">Typography Recommendation</div>
+        <h1>Why Inter outperforms Serotiva<br>for product interfaces</h1>
+        <p>A visual demonstration of how purpose-built UI typography improves readability, accessibility, and user experience.</p>
+    </header>
+    
+    <main class="main">
+        <!-- Side by side comparison -->
+        <section class="comparison-intro">
+            <h2>Side-by-Side at 16px</h2>
+            <p>The same content rendered in both typefaces. Notice the difference in clarity.</p>
+        </section>
+        
+        <div class="comparison-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Serotiva (Neo-Grotesk)</span>
+                    <span class="panel-badge badge-warning">Display Font</span>
+                </div>
+                <div class="panel-body serotiva-content">
+                    <p>Your account settings have been updated successfully. Changes to your notification preferences will take effect within 24 hours. If you experience any issues, please contact our support team.</p>
+                    
+                    <div class="ui-demo">
+                        <div class="ui-form-group">
+                            <label class="ui-label">Email Address</label>
+                            <input type="email" class="ui-input" placeholder="you@example.com" value="IlllIegal0O@mail.com">
+                            <p class="ui-helper">We'll never share your email with third parties.</p>
+                        </div>
+                        
+                        <table class="ui-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#I1l0O8B</td>
+                                    <td>$1,024.00</td>
+                                    <td><span class="ui-status"><span class="ui-status-dot success"></span> Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#Ol1I0B8</td>
+                                    <td>$512.50</td>
+                                    <td><span class="ui-status"><span class="ui-status-dot warning"></span> Pending</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Inter (UI-Optimized)</span>
+                    <span class="panel-badge badge-success">Screen Font</span>
+                </div>
+                <div class="panel-body inter-content">
+                    <p>Your account settings have been updated successfully. Changes to your notification preferences will take effect within 24 hours. If you experience any issues, please contact our support team.</p>
+                    
+                    <div class="ui-demo">
+                        <div class="ui-form-group">
+                            <label class="ui-label">Email Address</label>
+                            <input type="email" class="ui-input" placeholder="you@example.com" value="IlllIegal0O@mail.com">
+                            <p class="ui-helper">We'll never share your email with third parties.</p>
+                        </div>
+                        
+                        <table class="ui-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#I1l0O8B</td>
+                                    <td>$1,024.00</td>
+                                    <td><span class="ui-status"><span class="ui-status-dot success"></span> Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#Ol1I0B8</td>
+                                    <td>$512.50</td>
+                                    <td><span class="ui-status"><span class="ui-status-dot warning"></span> Pending</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- X-height comparison -->
+        <section class="xheight-section">
+            <h2>X-Height Matters</h2>
+            <p>X-height is the height of lowercase letters relative to uppercase. A taller x-height improves legibility at small sizes—critical for UI text.</p>
+            
+            <div class="xheight-demo">
+                <div class="xheight-card">
+                    <div class="xheight-card-label">Serotiva</div>
+                    <div class="xheight-sample serotiva">Hxp</div>
+                    <p>Standard x-height. Lowercase letters appear smaller relative to caps.</p>
+                </div>
+                <div class="xheight-card">
+                    <div class="xheight-card-label">Inter</div>
+                    <div class="xheight-sample inter">Hxp</div>
+                    <p>Tall x-height optimized for screens. More visible lowercase letterforms.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Character confusion -->
+        <section class="confusion-section">
+            <h2>Character Disambiguation</h2>
+            <p>Can your users tell these apart? In data-heavy UIs, character confusion causes errors.</p>
+            
+            <div class="confusion-grid">
+                <div class="confusion-card">
+                    <div class="confusion-label">Serotiva</div>
+                    <div class="confusion-chars serotiva">I l 1 | i</div>
+                    <p class="confusion-note">Capital I, lowercase L, number 1, pipe, lowercase i</p>
+                </div>
+                <div class="confusion-card">
+                    <div class="confusion-label">Inter</div>
+                    <div class="confusion-chars inter">I l 1 | i</div>
+                    <p class="confusion-note">Clearer differentiation with distinct letterforms</p>
+                </div>
+                <div class="confusion-card">
+                    <div class="confusion-label">Serotiva</div>
+                    <div class="confusion-chars serotiva">0 O o Q</div>
+                    <p class="confusion-note">Zero, capital O, lowercase o, capital Q</p>
+                </div>
+                <div class="confusion-card">
+                    <div class="confusion-label">Inter</div>
+                    <div class="confusion-chars inter">0 O o Q</div>
+                    <p class="confusion-note">Inter offers a slashed zero option for total clarity</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Reading fatigue -->
+        <section class="fatigue-section">
+            <h2>Extended Reading Test</h2>
+            <p>Toggle between fonts to feel the difference. Screen-optimized typography reduces eye strain during prolonged use.</p>
+            
+            <div class="fatigue-card">
+                <div class="fatigue-tabs">
+                    <button class="fatigue-tab active" data-target="serotiva-text">Serotiva</button>
+                    <button class="fatigue-tab" data-target="inter-text">Inter</button>
+                </div>
+                
+                <div id="serotiva-text" class="fatigue-content serotiva active">
+                    <h3>Getting Started with Your Dashboard</h3>
+                    <p>Welcome to your new workspace. This dashboard provides a comprehensive overview of your account activity, including recent transactions, pending approvals, and system notifications. Take a moment to familiarize yourself with the navigation structure.</p>
+                    <p>The sidebar menu contains links to all major sections: Analytics, Reports, Settings, Team Management, and Billing. Each section can be customized based on your role and permissions. Contact your administrator if you need access to additional features.</p>
+                    <ul>
+                        <li>Analytics: View real-time metrics and historical performance data</li>
+                        <li>Reports: Generate and export custom reports in PDF, CSV, or Excel formats</li>
+                        <li>Settings: Configure notification preferences, security options, and display settings</li>
+                        <li>Team Management: Invite members, assign roles, and manage permissions</li>
+                        <li>Billing: Review invoices, update payment methods, and manage subscriptions</li>
+                    </ul>
+                    <p>For optimal performance, we recommend using the latest version of Chrome, Firefox, Safari, or Edge. If you encounter any issues, our support team is available 24/7 via chat or email at support@example.com.</p>
+                </div>
+                
+                <div id="inter-text" class="fatigue-content inter">
+                    <h3>Getting Started with Your Dashboard</h3>
+                    <p>Welcome to your new workspace. This dashboard provides a comprehensive overview of your account activity, including recent transactions, pending approvals, and system notifications. Take a moment to familiarize yourself with the navigation structure.</p>
+                    <p>The sidebar menu contains links to all major sections: Analytics, Reports, Settings, Team Management, and Billing. Each section can be customized based on your role and permissions. Contact your administrator if you need access to additional features.</p>
+                    <ul>
+                        <li>Analytics: View real-time metrics and historical performance data</li>
+                        <li>Reports: Generate and export custom reports in PDF, CSV, or Excel formats</li>
+                        <li>Settings: Configure notification preferences, security options, and display settings</li>
+                        <li>Team Management: Invite members, assign roles, and manage permissions</li>
+                        <li>Billing: Review invoices, update payment methods, and manage subscriptions</li>
+                    </ul>
+                    <p>For optimal performance, we recommend using the latest version of Chrome, Firefox, Safari, or Edge. If you encounter any issues, our support team is available 24/7 via chat or email at support@example.com.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Recommendation -->
+        <section class="recommendation">
+            <h2>Our Recommendation</h2>
+            <p>Use both fonts strategically. Serotiva shines in brand contexts; Inter excels in functional interfaces.</p>
+            
+            <div class="recommendation-grid">
+                <div class="recommendation-card">
+                    <h3><span>✦</span> Serotiva</h3>
+                    <ul>
+                        <li>Brand identity & logos</li>
+                        <li>Marketing materials</li>
+                        <li>Hero sections & headlines</li>
+                        <li>Print collateral</li>
+                        <li>Large display text</li>
+                    </ul>
+                </div>
+                <div class="recommendation-card">
+                    <h3><span>◆</span> Inter</h3>
+                    <ul>
+                        <li>Product interface body copy</li>
+                        <li>Form labels & inputs</li>
+                        <li>Data tables & lists</li>
+                        <li>Navigation & menus</li>
+                        <li>System messages</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <p>This demonstration compares Serotiva (a neo-grotesk typeface) with Inter (a screen-optimized UI font) to illustrate the difference purpose-built typography makes in product interfaces.</p>
+    </footer>
+    
+    <script>
+        // Tab switching for reading fatigue demo
+        document.querySelectorAll('.fatigue-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and content
+                document.querySelectorAll('.fatigue-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.fatigue-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.target).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
