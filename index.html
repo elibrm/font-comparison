@@ -89,7 +89,10 @@
             --font-serotiva: 'Serotiva', sans-serif;
             --font-inter: 'Inter', sans-serif;
             --font-display: 'DM Serif Display', serif;
-            
+        }
+        
+        /* Dark theme (default) */
+        :root[data-theme="dark"] {
             --bg-dark: #0a0a0b;
             --bg-card: #141417;
             --bg-card-hover: #1a1a1f;
@@ -102,6 +105,22 @@
             --success: #22c55e;
             --warning: #f59e0b;
             --danger: #ef4444;
+        }
+        
+        /* Light theme */
+        :root[data-theme="light"] {
+            --bg-dark: #f5f5f7;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f9fafb;
+            --border: #e2e2e8;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-tertiary: #9ca3af;
+            --accent: #4f46e5;
+            --accent-soft: rgba(79, 70, 229, 0.08);
+            --success: #16a34a;
+            --warning: #eab308;
+            --danger: #dc2626;
         }
         
         * {
@@ -124,6 +143,19 @@
             max-width: 1400px;
             margin: 0 auto;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .header-top-row {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
         }
         
         .header-label {
@@ -133,6 +165,29 @@
             color: var(--accent);
             margin-bottom: 20px;
             font-weight: 600;
+        }
+        
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+        }
+        
+        .theme-toggle:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+        }
+        
+        .theme-toggle:active {
+            transform: translateY(1px);
         }
         
         .header h1 {
@@ -694,7 +749,13 @@
 </head>
 <body>
     <header class="header">
-        <div class="header-label">Typography Recommendation</div>
+        <div class="header-top-row">
+            <div class="header-label">Typography Recommendation</div>
+            <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+                <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+                <span class="theme-toggle-label">Dark mode</span>
+            </button>
+        </div>
         <h1>Why Inter outperforms Serotiva<br>for product interfaces</h1>
         <p>A visual demonstration of how purpose-built UI typography improves readability, accessibility, and user experience.</p>
     </header>
@@ -912,6 +973,43 @@
     </footer>
     
     <script>
+        // Initialise theme based on saved preference or OS setting
+        (function () {
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const storedTheme = window.localStorage.getItem('credeq-typography-theme');
+            const initialTheme = storedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', initialTheme);
+        })();
+        
+        // Theme toggle button
+        (function () {
+            const root = document.documentElement;
+            const toggle = document.querySelector('.theme-toggle');
+            if (!toggle) return;
+            
+            const iconEl = toggle.querySelector('.theme-toggle-icon');
+            const labelEl = toggle.querySelector('.theme-toggle-label');
+            
+            function applyTheme(theme) {
+                root.setAttribute('data-theme', theme);
+                window.localStorage.setItem('credeq-typography-theme', theme);
+                
+                const isDark = theme === 'dark';
+                if (iconEl) iconEl.textContent = isDark ? '🌙' : '☀️';
+                if (labelEl) labelEl.textContent = isDark ? 'Dark mode' : 'Light mode';
+                toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            }
+            
+            // Sync toggle UI with current theme
+            applyTheme(root.getAttribute('data-theme') || 'dark');
+            
+            toggle.addEventListener('click', () => {
+                const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                const next = current === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+            });
+        })();
+        
         // Tab switching for reading fatigue demo
         document.querySelectorAll('.fatigue-tab').forEach(tab => {
             tab.addEventListener('click', () => {
