@@ -170,24 +170,41 @@
         .theme-toggle {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
             border-radius: 999px;
             border: 1px solid var(--border);
             background: var(--bg-card);
+            padding: 4px;
+            gap: 4px;
+        }
+        
+        .theme-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
             color: var(--text-secondary);
             font-size: 12px;
             cursor: pointer;
-            transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+            font-family: var(--font-inter);
+            line-height: 1;
         }
         
-        .theme-toggle:hover {
+        .theme-option:hover {
             background: var(--bg-card-hover);
             color: var(--text-primary);
         }
         
-        .theme-toggle:active {
+        .theme-option:active {
             transform: translateY(1px);
+        }
+        
+        .theme-option.active {
+            background: var(--accent-soft);
+            color: var(--text-primary);
         }
         
         .header h1 {
@@ -751,10 +768,16 @@
     <header class="header">
         <div class="header-top-row">
             <div class="header-label">Typography Recommendation</div>
-            <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme">
-                <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
-                <span class="theme-toggle-label">Dark mode</span>
-            </button>
+            <div class="theme-toggle" role="group" aria-label="Theme">
+                <button class="theme-option" type="button" data-theme="light" aria-pressed="false">
+                    <span aria-hidden="true">☀️</span>
+                    <span>Light</span>
+                </button>
+                <button class="theme-option" type="button" data-theme="dark" aria-pressed="false">
+                    <span aria-hidden="true">🌙</span>
+                    <span>Dark</span>
+                </button>
+            </div>
         </div>
         <h1>Why Inter outperforms Serotiva<br>for product interfaces</h1>
         <p>A visual demonstration of how purpose-built UI typography improves readability, accessibility, and user experience.</p>
@@ -981,32 +1004,31 @@
             document.documentElement.setAttribute('data-theme', initialTheme);
         })();
         
-        // Theme toggle button
+        // Theme segmented control (Light / Dark)
         (function () {
             const root = document.documentElement;
-            const toggle = document.querySelector('.theme-toggle');
-            if (!toggle) return;
-            
-            const iconEl = toggle.querySelector('.theme-toggle-icon');
-            const labelEl = toggle.querySelector('.theme-toggle-label');
+            const buttons = Array.from(document.querySelectorAll('.theme-option'));
+            if (buttons.length === 0) return;
             
             function applyTheme(theme) {
-                root.setAttribute('data-theme', theme);
-                window.localStorage.setItem('credeq-typography-theme', theme);
+                const nextTheme = theme === 'dark' ? 'dark' : 'light';
+                root.setAttribute('data-theme', nextTheme);
+                window.localStorage.setItem('credeq-typography-theme', nextTheme);
                 
-                const isDark = theme === 'dark';
-                if (iconEl) iconEl.textContent = isDark ? '🌙' : '☀️';
-                if (labelEl) labelEl.textContent = isDark ? 'Dark mode' : 'Light mode';
-                toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                buttons.forEach(btn => {
+                    const isActive = btn.dataset.theme === nextTheme;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
             }
             
-            // Sync toggle UI with current theme
+            // Sync UI with current theme
             applyTheme(root.getAttribute('data-theme') || 'dark');
             
-            toggle.addEventListener('click', () => {
-                const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-                const next = current === 'dark' ? 'light' : 'dark';
-                applyTheme(next);
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    applyTheme(btn.dataset.theme || 'dark');
+                });
             });
         })();
         
